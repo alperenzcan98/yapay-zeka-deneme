@@ -6,10 +6,10 @@ import argparse
 import json
 import re
 from pathlib import Path
-from typing import List
+from typing import TYPE_CHECKING, List
 
-import torch
-from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+if TYPE_CHECKING:
+    import torch
 
 from .config import (
     CHROMA_PATH,
@@ -56,10 +56,12 @@ def clean_with_bart(
     messy_list: List[str],
     tokenizer,
     model,
-    device: torch.device,
+    device: "torch.device",
     batch_size: int = 2,
     max_new_tokens: int = 256,
 ) -> List[str]:
+    import torch
+
     model.eval()
     cleaned: List[str] = []
     for i in range(0, len(messy_list), batch_size):
@@ -93,8 +95,6 @@ def main_index(skip_bart: bool = False, batch_size: int = 2) -> None:
     messy = [r["messy"] for r in rows]
     thread_ids = [r["thread_id"] for r in rows]
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-
     if skip_bart or not MODEL_DIR.joinpath("config.json").is_file():
         if not skip_bart:
             print(
@@ -103,6 +103,10 @@ def main_index(skip_bart: bool = False, batch_size: int = 2) -> None:
             )
         cleaned_texts = [r.get("clean", r["messy"]) for r in rows]
     else:
+        import torch
+        from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         tokenizer = AutoTokenizer.from_pretrained(str(MODEL_DIR))
         model = AutoModelForSeq2SeqLM.from_pretrained(str(MODEL_DIR)).to(device)
         cleaned_texts = clean_with_bart(
@@ -120,6 +124,7 @@ def main_index(skip_bart: bool = False, batch_size: int = 2) -> None:
     )
     print(f"Temiz metinler yazıldı: {out_clean}")
 
+    import torch
     import chromadb
     from chromadb.utils import embedding_functions
 

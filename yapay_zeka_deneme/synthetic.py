@@ -67,9 +67,25 @@ HEADER_TEMPLATES = [
 
 
 def _email_local(name: str, surname: str) -> str:
-    tr = str.maketrans("ıİğüşöçĞÜŞÖÇ", "iigusocGGUSOC")
-    a = (name + surname).lower().translate(tr)
-    return f"{a[:12]}@sirket.local"
+    """ASCII-yakın yerel parça; maketrans ile kodlama/uzunluk hatalarından kaçınılır."""
+    s = (name + surname).lower()
+    for src, dst in (
+        ("ı", "i"),
+        ("İ", "i"),
+        ("ğ", "g"),
+        ("Ğ", "g"),
+        ("ü", "u"),
+        ("Ü", "u"),
+        ("ş", "s"),
+        ("Ş", "s"),
+        ("ö", "o"),
+        ("Ö", "o"),
+        ("ç", "c"),
+        ("Ç", "c"),
+    ):
+        s = s.replace(src, dst)
+    slug = "".join(c for c in s if c.isalnum())
+    return f"{(slug or 'kullanici')[:12]}@sirket.local"
 
 
 def _forward_block(
