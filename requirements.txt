@@ -1,0 +1,10 @@
+# PyTorch: CPU için https://pytorch.org/get-started/locally/ adresinden uygun sürümü seçebilirsiniz.
+torch>=2.0.0
+transformers>=4.36.0
+datasets>=2.16.0
+accelerate>=0.26.0
+sentence-transformers>=2.2.2
+chromadb>=0.4.22
+tqdm>=4.66.0
+numpy>=1.24.0
+safetensors>=0.4.0
