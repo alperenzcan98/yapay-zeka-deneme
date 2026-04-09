@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yapay-zeka-deneme"
+version = "0.1.0"
+description = "Sentetik kurumsal e-posta, BART, Chroma RAG"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["yapay_zeka_deneme*"]

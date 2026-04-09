@@ -1,0 +1,22 @@
+# Kurulum notu (Windows):
+# Çok uzun yol (MAX_PATH) hatası alırsanız kısa bir konumda venv oluşturun:
+#   python -m venv C:\pv\yd
+# CPU PyTorch (daha hızlı indirme):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+# Embedding (sentence-transformers torch'u bağımlılık olarak getirir)
+torch>=2.0.0
+sentence-transformers>=2.2.2
+
+# Vektör veritabanı (lokal, dosya tabanlı)
+chromadb>=0.4.22
+
+# Gemini LLM (yeni resmi SDK)
+google-genai>=1.0.0
+
+# .env dosyası desteği
+python-dotenv>=1.0.0
+
+# Yardımcı
+numpy>=1.24.0
+tqdm>=4.66.0
